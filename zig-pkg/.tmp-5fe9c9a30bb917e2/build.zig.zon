@@ -1,0 +1,7 @@
+.{
+    .name = .stardust,
+    .version = "0.0.1",
+    .fingerprint = 0x9a1b2c3d4e5f6071,
+    .minimum_zig_version = "0.17.0",
+    .paths = .{ "build.zig", "build.zig.zon", "main.zig", "core", "sys", "info", "data" },
+}
