@@ -1,6 +1,16 @@
 .{
     .name = .astrelis,
     .version = "0.0.1",
+    .dependencies = .{
+        .stardust = .{
+            .url = "git+https://github.com/VXCorp/stardust#f99721ef28b0be915d0dbf6e26e07a6fee0a8785",
+            .hash = "stardust-0.0.1-U4Nvw7mVAACQC0Ei-p_2IrsZ9YiqtEpjZcz0uEjr0DKn",
+        },
+        .caelum = .{
+            .url = "git+https://github.com/VXCorp/caelum#2c47d90b9197347a89622371fa42a3cce7dd92d6",
+            .hash = "caelum-0.0.1-rtkvMPERAACkjuYE_sJQLxTLojOXsltT4CoNAMf6fvd3",
+        },
+    },
     .fingerprint = 0x87448c9f349ad810,
     .minimum_zig_version = "0.17.0",
     .paths = .{ "build.zig", "build.zig.zon", "src", "lib" },

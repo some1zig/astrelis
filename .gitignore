@@ -2,5 +2,3 @@
 zig-out/
 astrelis
 build.sh
-lib/caelum/
-lib/stardust/

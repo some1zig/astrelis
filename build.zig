@@ -4,25 +4,17 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    // `const stardust = @import("stardust");` resolves to this module.
-    const stardust = b.addModule("stardust", .{
-        .root_source_file = b.path("lib/stardust/main.zig"),
+    const stardustDep = b.dependency("stardust", .{
         .target = target,
         .optimize = optimize,
     });
-    // Stardust depends on Pulsar (getProp implementation in Zig).
-    const pulsar = b.addModule("pulsar", .{
-        .root_source_file = b.path("lib/pulsar/main.zig"),
+    const stardust = stardustDep.module("stardust");
+
+    const caelumDep = b.dependency("caelum", .{
         .target = target,
         .optimize = optimize,
     });
-    stardust.addImport("pulsar", pulsar);
-    // 'const caelum = @import("caelum");' resolves to this module.
-    const caelum = b.addModule("caelum", .{
-        .root_source_file = b.path("lib/caelum/main.zig"),
-        .target = target,
-        .optimize = optimize,
-    });
+    const caelum = caelumDep.module("caelum");
 
     const exeMod = b.createModule(.{
         .root_source_file = b.path("src/main.zig"),
@@ -41,11 +33,8 @@ pub fn build(b: *std.Build) void {
 
     const run = b.addRunArtifact(exe);
     run.step.dependOn(b.getInstallStep());
-    // if (b.args) |args| run.addArgs(args);
     const runStep = b.step("run", "Run astrelis");
     runStep.dependOn(&run.step);
-    //const tool_run = b.addSystemCommand(&.{"cp"});
-    //tool_run.addArgs(&.{b.fmt("./zig-out/bin/{s} .", .{exe.name})});
 
     const tests = b.addTest(.{ .root_module = stardust });
     const runTests = b.addRunArtifact(tests);
