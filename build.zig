@@ -10,6 +10,12 @@ pub fn build(b: *std.Build) void {
     });
     const stardust = stardustDep.module("stardust");
 
+    const nyxDep = b.dependency("nyx", .{
+        .target = target,
+        .optimize = optimize,
+    });
+    const nyx = nyxDep.module("nyx");
+
     const caelumDep = b.dependency("caelum", .{
         .target = target,
         .optimize = optimize,
@@ -24,6 +30,7 @@ pub fn build(b: *std.Build) void {
     });
     exeMod.addImport("stardust", stardust);
     exeMod.addImport("caelum", caelum);
+    exeMod.addImport("nyx", nyx);
 
     const exe = b.addExecutable(.{
         .name = "astrelis",

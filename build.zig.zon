@@ -1,14 +1,18 @@
 .{
     .name = .astrelis,
-    .version = "0.0.1",
+    .version = "0.0.4",
     .dependencies = .{
         .stardust = .{
-            .url = "git+https://github.com/some1zig/stardust#22f2a3f83917f5b83ece109f49c5188d3ca17406",
-            .hash = "stardust-0.0.1-U4Nvw4yVAADNftohgXDKKy3tvnUzJVihi7OxUX0zJIL3",
+            .url = "git+https://github.com/some1zig/stardust#8edb3abf1556f76ab48838492b6e0bb780e24927",
+            .hash = "stardust-0.0.1-U4Nvw2T5AACGp8SB7WD4XI79C19cUaolq_ftcRvn-p0T",
         },
         .caelum = .{
-            .url = "git+https://github.com/VXCorp/caelum#2c47d90b9197347a89622371fa42a3cce7dd92d6",
-            .hash = "caelum-0.0.1-rtkvMPERAACkjuYE_sJQLxTLojOXsltT4CoNAMf6fvd3",
+            .url = "git+https://github.com/some1zig/caelum#efa27c019a5104ad468a04be773c9a451d9295d4",
+            .hash = "caelum-0.0.1-rtkvMBgVAADZJz11ktI0sjbbwoglZTDNEHQktZ2BocWl",
+        },
+        .nyx = .{
+            .url = "git+https://github.com/some1zig/nyx#0e043f32b3d251e3e17857cd38a5c69232e64357",
+            .hash = "nyx-0.0.1-hey4V3U8AAC5NIoqZdDQDIb0-kDWXMEw8T5TjwNYEajU",
         },
     },
     .fingerprint = 0x87448c9f349ad810,
