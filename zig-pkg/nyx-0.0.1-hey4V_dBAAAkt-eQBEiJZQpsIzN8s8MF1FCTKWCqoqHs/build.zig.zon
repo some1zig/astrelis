@@ -1,7 +1,0 @@
-.{
-    .name = .nyx,
-    .version = "0.0.1",
-    .fingerprint = 0x1d2b048957b8ec85,
-    .minimum_zig_version = "0.17.0",
-    .paths = .{ "build.zig", "build.zig.zon", "main.zig", "astremap.zig", "propArea.zig", "vxrt.zig" },
-}
